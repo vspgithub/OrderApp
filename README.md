@@ -1,4 +1,4 @@
-****OrderApp****
+# OrderApp
 
 **OrderApp** is a simple, thread-safe C# project for placing orders based on incoming price ticks.
 The system is designed to:
