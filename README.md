@@ -26,5 +26,12 @@ Build solution (Ctrl+Shift+B).
 Open Test Explorer (Test → Test Explorer).
 Run all tests to verify functionality.
 
+**Notes:**
+The Order class is designed to be safe for concurrent execution, making it suitable for multi-threaded trading applications.
+NUnit is used to validate thread safety, events, and exception handling.
 
+**References / Best Practices:**
+Double-checked locking for thread safety,
+Events for decoupled notification,
+Immutable fields (readonly) for configuration like threshold and quantity.
 
