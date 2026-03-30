@@ -11,19 +11,19 @@ class Program
 
         order.Placed += e =>
         {
-            Console.WriteLine($"Order Placed For: {e.Code} at {e.Price}");
+            Console.WriteLine($"Order Placed For: {e.Code} share at £{e.Price}");
         };
 
         order.Errored += e =>
         {
-            Console.WriteLine($"Error while processing: {e.Code} at {e.Price} - {e.GetException().Message}");
+            Console.WriteLine($"Error while processing: {e.Code} share at £{e.Price} - {e.GetException().Message}");
         };
 
       
         // Simulate multiple ticks (multi-threaded scenario)
         Parallel.For(0, 20, i =>
         {
-            order.RespondToTick("iPhone-15", 1010m - i);
+            order.RespondToTick("iPhone", 1010m - i);
         });
 
         Console.ReadLine();

@@ -25,21 +25,21 @@ namespace OrderApp.Tests
         [Test]
         public void Should_Buy_When_Price_Lessthan_Threshold()
         {
-            _order.RespondToTick("iPhone-15", 950m);
-            _orderServiceMock.Verify(x => x.Buy("iPhone-15", 1, 950m), Times.Once());
+            _order.RespondToTick("iPhone", 950m);
+            _orderServiceMock.Verify(x => x.Buy("iPhone", 1, 950m), Times.Once());
         }
 
         [Test]
         public void Should_Not_Buy_When_Price_Morethan_Threshold()
         {
-            _order.RespondToTick("iPhone-15", 1050m);
+            _order.RespondToTick("iPhone", 1050m);
             _orderServiceMock.Verify(x => x.Buy(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<decimal>()), Times.Never());
         }
 
         [Test]
         public void Should_Not_Buy_When_Price_Equals_Threshold()
         {
-            _order.RespondToTick("iPhone-15", 1000m);
+            _order.RespondToTick("iPhone", 1000m);
             _orderServiceMock.Verify(x => x.Buy(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<decimal>()), Times.Never);
         }
 
@@ -50,7 +50,7 @@ namespace OrderApp.Tests
         {
             bool raised = false;
             _order.Placed += e => raised = true;
-            _order.RespondToTick("iPhone-15", 900m);
+            _order.RespondToTick("iPhone", 900m);
 
             Assert.IsTrue(raised);
         }
@@ -62,7 +62,7 @@ namespace OrderApp.Tests
 
             _order.Placed += e => raised = true;
 
-            _order.RespondToTick("iPhone-15", 1100m);
+            _order.RespondToTick("iPhone", 1100m);
 
             Assert.IsFalse(raised);
         }
@@ -76,7 +76,7 @@ namespace OrderApp.Tests
 
             Parallel.For(0, 20, i =>
             {
-                _order.RespondToTick("iPhone-15", 900m);
+                _order.RespondToTick("iPhone", 900m);
             });
 
             Assert.AreEqual(1, count);
@@ -94,7 +94,7 @@ namespace OrderApp.Tests
 
             _order.Errored += e => raised = true;
 
-            _order.RespondToTick("iPhone-15", 900m);
+            _order.RespondToTick("iPhone", 900m);
 
             Assert.IsTrue(raised);
         }
@@ -106,8 +106,8 @@ namespace OrderApp.Tests
                 .Setup(x => x.Buy(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<decimal>()))
                 .Throws(new Exception("Failure"));
 
-            _order.RespondToTick("iPhone-15", 900m);
-            _order.RespondToTick("iPhone-15", 800m);
+            _order.RespondToTick("iPhone", 900m);
+            _order.RespondToTick("iPhone", 800m);
 
             _orderServiceMock.Verify(x => x.Buy(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<decimal>()), Times.Once);
         }
@@ -118,10 +118,10 @@ namespace OrderApp.Tests
         {
             Parallel.For(0, 50, i =>
             {
-                _order.RespondToTick("iPhone-15", 950m);
+                _order.RespondToTick("iPhone", 950m);
             });
 
-            _orderServiceMock.Verify(x => x.Buy("iPhone-15", 1, 950m), Times.Once);
+            _orderServiceMock.Verify(x => x.Buy("iPhone", 1, 950m), Times.Once);
         }
 
         [Test]
@@ -133,7 +133,7 @@ namespace OrderApp.Tests
 
             Parallel.For(0, 50, i =>
             {
-                _order.RespondToTick("iPhone-15", 900m);
+                _order.RespondToTick("iPhone", 900m);
             });
 
             Assert.AreEqual(1, count);
@@ -143,17 +143,17 @@ namespace OrderApp.Tests
         [Test]
         public void Should_Only_Buy_Once_When_Called_Multiple_Times()
         {
-            _order.RespondToTick("iPhone-15", 900m);
-            _order.RespondToTick("iPhone-15", 800m);
+            _order.RespondToTick("iPhone", 900m);
+            _order.RespondToTick("iPhone", 800m);
 
-            _orderServiceMock.Verify(x => x.Buy("iPhone-15", 1, 900m), Times.Once);
+            _orderServiceMock.Verify(x => x.Buy("iPhone", 1, 900m), Times.Once);
         }
 
         [Test]
         public void Should_Not_Buy_After_Order_Already_Placed()
         {
-            _order.RespondToTick("iPhone-15", 900m);
-            _order.RespondToTick("iPhone-15", 500m);
+            _order.RespondToTick("iPhone", 900m);
+            _order.RespondToTick("iPhone", 500m);
 
             _orderServiceMock.Verify(x => x.Buy(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<decimal>()), Times.Once);
         }

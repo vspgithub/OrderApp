@@ -13,7 +13,7 @@ namespace OrderApp.Models
     {
         private readonly IOrderService _orderService;
         private readonly decimal _threshold;
-        private readonly int _buyQuantity = 1; //Defaults to 1
+        private readonly int _buyQuantity; 
 
         private volatile bool _isCompleted = false; // Ensures visibility across threads for fast-path check
         private readonly object _lock = new object();
@@ -25,6 +25,7 @@ namespace OrderApp.Models
         {
             _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
             _threshold = threshold;
+            _buyQuantity = 1; //Defaults to 1 for simplicity.
         }
 
         public void RespondToTick(string code, decimal price)
@@ -45,13 +46,13 @@ namespace OrderApp.Models
                     if (price < _threshold)
                     {
                         _orderService.Buy(code, _buyQuantity, price);
-                        _isCompleted = true; //Set State first before event gets called
+                        _isCompleted = true; //Set state first, before invoking the event (prevents re-entry if event handler throws)
                         OnPlaced(new PlacedEventArgs(code, price));
                     }
                 }
                 catch (Exception ex)
                 {
-                    _isCompleted = true; //Set State First
+                    _isCompleted = true; //Set State first
                     OnErrored(new ErroredEventArgs(code, price, ex));
                 }
             }
