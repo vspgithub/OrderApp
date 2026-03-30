@@ -21,6 +21,7 @@ The system is designed to:
 . Unit tested with NUnit to verify correct behavior under various conditions.
 
 **Test Cases**
+
 Test cases are implemented using the NUnit framework. The test suite covers:
 1. Functional behavior
 2. Event handling
