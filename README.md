@@ -3,7 +3,7 @@
 **OrderApp** is a simple, thread-safe C# project for placing orders based on incoming price ticks.
 The system is designed to:
 1. Buy an iPhone share when its price drops below a configured (£1000) threshold.
-2. Raise Placed or Errored events depending on the successfailure of the order.
+2. Raise Placed or Errored events depending on the success/failure of the order.
 3. Ensure only one order is placed or one error is raised, even when multiple threads call the order simultaneously.
 
 **Requirements**
