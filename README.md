@@ -2,7 +2,7 @@
 
 **OrderApp** is a simple, thread-safe C# project for placing orders based on incoming price ticks.
 The system is designed to:
-1. Buy an iPhone-15 share when its price drops below a configured (£1000) threshold.
+1. Buy an iPhone share when its price drops below a configured (£1000) threshold.
 2. Raise Placed or Errored events depending on the success/failure of the order.
 3. Ensure only one order is placed or one error is raised, even when multiple threads call the order simultaneously.
 
@@ -21,17 +21,21 @@ The system is designed to:
 . Unit tested with NUnit to verify correct behavior under various conditions.
 
 **Test Cases:**
-Open solution in Visual Studio 2022.
-Build solution (Ctrl+Shift+B).
-Open Test Explorer (Test → Test Explorer).
-Run all tests to verify functionality.
+Test cases are implemented using the NUnit framework. The test suite covers:
+1. Functional behavior
+2. Event handling
+3. Error handling
+4. Thread safety
+5. Idempotency   
 
 **Notes:**
+Open solution in Visual Studio (built on Visual Studio 2022, Target Framework .NET8.0),
+Build solution,
+Open Test Explorer and run all tests to verify functionality.
+
 The Order class is designed to be safe for concurrent execution, making it suitable for multi-threaded trading applications.
 NUnit is used to validate thread safety, events, and exception handling.
 
-**References / Best Practices:**
-Double-checked locking for thread safety,
-Events for decoupled notification,
-Immutable fields (readonly) for configuration like threshold and quantity.
+**Best Practices:**
+The project is organized into a structured layout, separating concerns across Events, Models, Services, and Interfaces for better maintainability and clarity. Used dependency injection, interface-based design for testability and flexibility. Also followed clean coding practices like encapsulation, immutability, and comprehensive unit testing.
 
